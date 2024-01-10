@@ -1,5 +1,3 @@
-# Developer Guide
-
 This page outlines the implementation of the Fleet Management Integration of OpenRemote, and the full support of
 Teltonika Telematics devices.
 
