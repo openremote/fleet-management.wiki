@@ -1,4 +1,4 @@
-# Welcome to the fleet-management wiki!
+# Welcome to OpenRemote's Fleet Management wiki!
 
 This repository contains the OpenRemote custom project template that contains full support for fleet management features, like location tracking and session tracking, and also the industry-first 100% data recognition from any Teltonika Telematics device.
 
