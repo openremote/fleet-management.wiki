@@ -6,6 +6,7 @@ Teltonika Telematics has a long device list, both end of life and currently supp
 
 # What are those key-value pairs?
 
+
 Those key-value pairs are the parameter data that the device sends over. The key of the key-value pair is the parameter ID, and the value is the value of that parameter that the device found. 
 
 ## Parameter IDs
