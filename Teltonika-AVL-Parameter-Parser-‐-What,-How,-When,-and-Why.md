@@ -1,6 +1,17 @@
 This page will introduce you to the Teltonika AVL parameter ID parser, why it is required, how it works, what it produces as output, and how it is used within OpenRemote. The Teltonika AVL parameter ID parser (parser for the rest of the document) is an integral part of the OpenRemote Teltonika parameter integration.
 
-You can find the repository to generate the files [here]( https://github.com/pankalog/Teltonika-Parameter-Id-Parser "Repository").
+You can find the repository to generate the files [here](https://github.com/pankalog/Teltonika-Parameter-Id-Parser "Repository").
+
+# Overview
+
+Teltonika transfers its data by providing a parameter ID and then that parameter's value. Each Teltonika GPS Tracker
+
+model may have different IDs for different devices, and different sets of parameters for different devices. For example,
+an advanced tracker with CAN connectivity will not have the same amount of available parameters as a device that does
+not interface with the car other than the car's battery. It could also have different parameters for
+
+Hence, we have written a custom Python program that is able to retrieve the parameter data. By running that script for
+your model name, you are able to retrieve the official parameter data from Teltonika's website.
 
 # How does the device transmit data?
 
@@ -41,3 +52,6 @@ There are some limitations with this approach. First, it seems as though the wik
 * Constraints (minimum and maximum) are not being applied)
 * Units are not being applied (No support for custom units of measurement)
 * Description is not shown (No support for Attribute description other than labels)
+* 
+
+To automatically be able to parse the data supplied by the tracker for any type of Teltonika device, other than being able to communicate with the device and retrieve its data, we will also need to be able to decode the message's contents.
