@@ -10,7 +10,7 @@ To create the OpenRemote fleet management integration, a new custom project was 
 
 This repository uses the [feature/fleet-management](https://github.com/openremote/openremote/tree/feature/fleet-management) branch of the main OpenRemote repository as its core, specifically for adding more UI-related features. If the UI features are not something that interest you, you're encouraged to change the submodule to use the `master` OpenRemote branch. 
 
-# Wiki pages
+# Learn more
 
 To learn more about this repository, you can navigate the sidebar and read all of the pages there. The developer-related pages contain more technical rather than conceptual explanations of how the fleet management integration works and includes the main tools used to get the fleet management integration working.
 
