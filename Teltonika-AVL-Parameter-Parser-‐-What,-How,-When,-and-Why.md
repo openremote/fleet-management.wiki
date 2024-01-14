@@ -7,7 +7,9 @@ This page will introduce you to the Teltonika AVL parameter ID parser, why it is
 Teltonika transfers its data by providing a parameter ID and then that parameter's value. Each Teltonika GPS Tracker
 model may have different IDs for different devices, and different sets of parameters for different devices. For example,
 an advanced tracker with CAN bus connectivity will not have the same amount of available parameters as a device that does
-not interface with the car other than the car's battery. It could also have different parameters for
+not interface with the car other than the car's battery. It could also have different parameters for specific sensors that
+that model has, like tachometer data for cargo trucks.
+
 Hence, we have written a custom Python program that is able to retrieve the parameter data. By running that script for
 your model name, you are able to retrieve the official parameter data from Teltonika's website.
 
