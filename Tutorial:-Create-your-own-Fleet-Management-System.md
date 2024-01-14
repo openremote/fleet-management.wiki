@@ -1,29 +1,28 @@
 # Contents
 
 <!-- TOC -->
-
 * [Contents](#contents)
 * [1. Introduction](#1-introduction)
 * [2. Requirements](#2-requirements)
 * [3. Setup and Installation](#3-setup-and-installation)
   * [3.1. OpenRemote setup](#31-openremote-setup)
   * [3.2. Device Preparation and Connectivity](#32-device-preparation-and-connectivity)
-    * [3.2.1 AVL Parameter Information data generator](#321-avl-parameter-information-data-generator)
+    * [3.2.1 AVL Parameter ID Parser](#321-avl-parameter-id-parser)
     * [3.2.2 Teltonika Device Configuration](#322-teltonika-device-configuration)
     * [3.2.3 Teltonika Legacy Device Support](#323-teltonika-legacy-device-support)
-* [4. Behind-The-Scenes and more information for the implementation](#4-behind-the-scenes-and-more-information-for-the-implementation)
-  * [4.1. Asset Types](#41-asset-types)
-  * [4.2 Fleet Management Handlers](#42-fleet-management-handlers)
-  * [4.3 Car Asset](#43-car-asset)
-  * [4.4 Teltonika Device-specific AVL Parameter to JSON Converter](#44-teltonika-device-specific-avl-parameter-to-json-converter)
-    * [4.5 MQTT Handler](#45-mqtt-handler)
-    * [4.6 Trip, and by extension State, Management](#46-trip-and-by-extension-state-management)
-    * [4.7 Using Fleet Management with Rules](#47-using-fleet-management-with-rules)
-    * [Example 1](#example-1)
+* [4. Usage](#4-usage)
+  * [4.1 Bidirectional Communication](#41-bidirectional-communication)
+  * [4.2 Use in the Rules Engine](#42-use-in-the-rules-engine)
+* [5. Behind-The-Scenes and more information for the implementation](#5-behind-the-scenes-and-more-information-for-the-implementation)
+  * [5.1. Asset Types](#51-asset-types)
+  * [5.2 Fleet Management Handlers](#52-fleet-management-handlers)
+  * [5.3 Trip, and by extension State, Management](#53-trip-and-by-extension-state-management)
+  * [5.4 Using Fleet Management with Rules](#54-using-fleet-management-with-rules)
+* [6. Use Cases](#6-use-cases)
+  * [Example 1](#example-1)
     * [Implementation](#implementation)
-    * [Example 2](#example-2)
+  * [Example 2](#example-2)
     * [Solution](#solution)
-
 <!-- TOC -->
 
 # 1. Introduction
@@ -149,9 +148,9 @@ The label and everything else will auto-populate.
 
 ---
 
-## 5. Behind-The-Scenes and more information for the implementation
+# 5. Behind-The-Scenes and more information for the implementation
 
-### 5.1. Asset Types
+## 5.1. Asset Types
 
 As the base of any fleet management system, there exists an Asset, the logical representation of an IoT device, that
 consists of multiple attributes. Attributes are values that describe the Asset. For example, a humidity sensor is an
@@ -167,7 +166,7 @@ You should to implement your own Asset Types based on the CarAsset asset type to
 fleet management. The Car Asset is the basic fleet management asset type used. For added functionality, you can inherit
 the Car Asset Type and extend its attributes, optional or not.
 
-### 5.2 Fleet Management Handlers
+## 5.2 Fleet Management Handlers
 
 To provide a platform on top of which fleet management features are integrated, we created an MQTT handler
 specifically for Teltonika Telematics devices. The purpose of this handler is that it handles all of the MQTT
@@ -176,7 +175,7 @@ CarAsset for each device with all of the parameters that were sent from the devi
 The values are also read as the correct Attribute type, meaning that you can use them to perform various calculations,
 for example performing checks again other values of the same type.
 
-### 5.3 Trip, and by extension State, Management
+## 5.3 Trip, and by extension State, Management
 
 To maintain the character of agility and flexibility of the OpenRemote platform, while implementing the
 [Trip](https://wiki.teltonika-gps.com/view/Template:FMB_Trip/Odometer_settings) functionality, we created a new
@@ -201,7 +200,7 @@ changing the parameter ID and expected value that represents the state we would 
 
 This functionality has been roadmapped to be user-definable. Currently, a very easy modification of the source code would allow for more `AssetStateDuration` attributes to be created, as it may take any `ValuePredicate` as input. Please stay tuned for user-defined Asset State Duration attributes.
 
-### 5.4 Using Fleet Management with Rules
+## 5.4 Using Fleet Management with Rules
 
 One important use case is to receive alerts in case certain parameters of the tracker are found to be outside a range.
 Whether that is the coordinates of the device, the speed, or even the temperature of the carriage, Teltonika's flexible
@@ -213,7 +212,7 @@ rules, that apply for either every asset of your asset type, or a specific vehic
 
 # 6. Use Cases
 
-### Example 1
+## Example 1
 
 As a rental company, it is important to be aware of the location of all vehicles at any point in time. By installing a
 Teltonika GPS tracker, management is able to not only track its location, but to understand the driving behavior of
@@ -231,7 +230,7 @@ to the fuel pump.
 Thus, we are able to stop any client from leaving the specified areas, and then let the administration with push
 notifications, emails, custom webhooks, etc.
 
-### Example 2
+## Example 2
 
 For a refrigerated shipping company, it is important to be aware of any undesired fluctuations in the temperature
 of the refrigerated carriage. As such, the vehicles in their fleet are all equipped with the FMC650, and the trucks
