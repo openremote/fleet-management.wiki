@@ -53,6 +53,8 @@ To generate the file, [head to this repository](https://github.com/pankalog/Telt
 
 You can add a new device at any time by creating a new Teltonika Model Configuration Asset, setting the model number, and pasting the contents of that JSON file within the "Parameter Data" attribute, and then updating the attribute. OpenRemote will automatically read the parameter IDs, save them to its database, append the small amount of parameters that are string-based into the list, and that will be used for every device with the model number you set.
 
+Also, in case Teltonika adds/removes parameters or changes parameter IDs, make sure that the firmware version of your device(s) match up to the firmware version in the list.
+
 # How is the file used?
 
 Using that file, we generate a list of key-value pairs, with the key being the parameter ID and the value being the parameter data, like Name, Description, minimum and maximum values, multiplier, etc.
@@ -66,6 +68,5 @@ There are some limitations with this approach. First, it seems as though the wik
 * Constraints (minimum and maximum) are not being applied)
 * Units are not being applied (No support for custom units of measurement)
 * Description is not shown (No support for Attribute description other than labels)
-* 
 
 To automatically be able to parse the data supplied by the tracker for any type of Teltonika device, other than being able to communicate with the device and retrieve its data, we will also need to be able to decode the message's contents.
