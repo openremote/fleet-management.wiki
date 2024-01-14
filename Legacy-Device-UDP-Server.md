@@ -22,6 +22,14 @@ Here is a description of what each `UdpServerManager` event is:
 
 * `disconnected`: `imei`: The device with `imei` has disconnected. 
 
+# Features
+
+* Compatibility is based solely on npm package `complete-teltonika-parser`, the base of this package
+* Allows for any type of MQTT(s) connection to be established
+* Allows for UDP connection by the device to the application
+* Allows multiple devices to be connected by managing WS states
+* Raises events in UdpServerManager; for now, these events are fired when a device is connected, sends a message, and disconnects.
+
 # Libraries
 
 * [`complete-teltonika-parser`](https://github.com/TimeLord2010/TeltonikaParser): used to parse Teltonika payloads and conduct all necessary checks and data parsing from the devices.
