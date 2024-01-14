@@ -2,7 +2,7 @@
 
 This repository contains the OpenRemote custom project template that contains full support for fleet management features, like location tracking and session tracking, and also the industry-first 100% data recognition from any Teltonika Telematics device.
 
-Please look at the sidebar for the tutorial on how to set up your ownfleet management system, and the Developer Guide to understand the inner workings of the fleet management implementation.
+Please look at the sidebar for the tutorial on how to set up your own fleet management system, and the Developer Guide to understand the inner workings of the fleet management implementation.
 
 # Learn more
 
