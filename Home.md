@@ -6,6 +6,9 @@ Please look at the sidebar for the tutorial on how to set up your ownfleet manag
 
 # Learn more
 
+This wiki contains documentation pertaining to specifically this repository's additions to the OpenRemote platform. To understand this 
+repository, you would need to learn more about OpenRemote, its vocabulary and its function. To do so, please head to the `Main OpenRemote wiki` page in the sidebar.
+
 To learn more about this repository, you can navigate the sidebar and read all of the pages there. The developer-related pages contain more technical rather than conceptual explanations of how the fleet management integration works and includes the main tools used to get the fleet management integration working.
 
 
