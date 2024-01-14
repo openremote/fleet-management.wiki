@@ -74,12 +74,13 @@ _To grab the certificate chain file, grab the file from the `or-proxy-1` contain
 
 This implementation for Teltonika device support is able to parse any parameter from any device model.
 
-For OpenRemote to accomplish this, we require the generation of a specific JSON file(s). To read more about it, head to the "Teltonika AVL parameter ID parser" page in the fleet-management repository's wiki.
+For OpenRemote to accomplish this, we require the generation of a specific JSON file(s). To read more about it, head to 
+[Teltonika AVL Parameter Parser](https://github.com/openremote/fleet-management/wiki#:~:text=Teltonika%20AVL%20Parameter%20Parser).
 Once the file has been generated for the model type(s) of your device(s), insert those JSON files as a new
 Teltonika Model Configuration Asset under the "master" realm.
 
 *By default*, the parameter data for our test device, the FMC003, is included in the installation. You can add your own files for your
-respective device, by using the Parser to create your own JSON files. With the JSON files, create a new `Teltonika Model Configuration Asset`, set the model number, and paste the parameter list.
+respective device, by using the Parser to create your own JSON files. With the JSON files, create a new `Teltonika Model Configuration Asset`, set the model number, and paste the parameter list. 
 
 ### 3.2.2 Teltonika Device Configuration
 
@@ -118,13 +119,13 @@ Ensure that your device supports it and/or upgrade to the most recent firmware v
 * Save the configuration to the device and ensure that OpenRemote is receiving the data as designed.
 * Install the device to your vehicle (Boat, plane, car, farming equipment, etc.)
 
-### 3.2.3 Teltonika Legacy Device Support
+### 3.2.3 [Teltonika Legacy Device Support](https://github.com/openremote/fleet-management/wiki#:~:text=Teltonika%20UDP%20Server)
 
 In case your device does not support the MQTT data transfer protocol or the Codec JSON data protocol, we have made a
-[TCP server](https://github.com/pankalog/TeltonikaLegacyCodecSupport) that takes the TCP socket connection of a device
-that sends data with Codec 8 or Codec 8E and directly converts them into MQTT payloads with the same structure as Codec
-JSON. Ensure that the environment variables are correct and that the MQTT client connects and publishes messages to the
-correct locations.
+[TCP server](https://github.com/openremote/fleet-management/wiki#:~:text=Teltonika%20UDP%20Server) that takes the TCP
+socket connection of a device that sends data with Codec 8 or Codec 8E and directly converts them into MQTT payloads 
+with the same structure as Codec JSON. Ensure that the environment variables are correct and that the MQTT client 
+connects and publishes messages to the correct topics.
 
 ---
 
@@ -143,12 +144,12 @@ Types, we are able to create various groups and relationships between Asset Type
 identifying the different types of vehicles, trackers, or devices within a fleet management system.
 
 You should to implement your own Asset Types based on the CarAsset asset type to leverage the features related to
-fleet management. The Car Asset is the basic fleet management asset type used. For added functionality, you can inherit the Car Asset Type
-and extend its attributes, optional or not.
+fleet management. The Car Asset is the basic fleet management asset type used. For added functionality, you can inherit
+the Car Asset Type and extend its attributes, optional or not.
 
 ### 4.2 Fleet Management Handlers
 
-To provide a platform on top of which fleet management features are integrated, we also created an MQTT handler
+To provide a platform on top of which fleet management features are integrated, we created an MQTT handler
 specifically for Teltonika Telematics devices. The purpose of this handler is that it handles all of the MQTT
 messages that are sent to OpenRemote by Teltonika devices. This handler is able to read the messages and create a
 CarAsset for each device with all of the parameters that were sent from the device in a human-readable format.
@@ -161,8 +162,9 @@ To maintain the character of agility and flexibility of the OpenRemote platform,
 [Trip](https://wiki.teltonika-gps.com/view/Template:FMB_Trip/Odometer_settings) functionality, we created a new
 Attribute Type. This Attribute Type, called Asset State Duration, simply stores two timestamps, the timestamp of
 when a state was engaged, and the timestamp of when a state was stopped. You can replace the word "state" with
-the word "trip" here. Some people also prefer. the term "session". Using that Attribute Type, we can update a specific attribute (For example a Trips attribute)
-after a trip is over. The just-saved trip's start and end dates are then stored within the attribute's history.
+the word "trip" here. Some people also prefer. the term "session". Using that Attribute Type, we can update a 
+specific attribute (For example a Trips attribute) after a trip is over. The just-saved trip's start and end 
+dates are then stored within the attribute's history.
 
 To then retrieve the trips, because of the architecture described above, we can request the data-points of the Trips
 attribute for any time period. To then conduct further analysis on the Trips, we can iterate over every trip, using its
