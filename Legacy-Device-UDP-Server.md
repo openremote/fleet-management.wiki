@@ -2,13 +2,13 @@ This page will outline the UDP server available for current and legacy devices t
 
 # Description
 
-To allow support of all devices within OpenRemote, a new server has been developed. When the server receives properly-formatted and sequenced data, according to **Teltonika's Codec 8 and 8E** documentation, the server will then connect with a unique MQTT client ID to the specified MQTT broker, sending the contents of the UDP Codec 8 payload formatted in the same way as a [Codec JSON](https://wiki.teltonika-gps.com/view/Codec_JSON), MQTT payload message.
+To allow support of all devices within OpenRemote, a new server has been developed. When the server receives properly-formatted and sequenced data, according to **Teltonika's Codec** documentation, the server will then connect with a unique MQTT client ID to the specified MQTT broker, sending the contents of the UDP Codec 8 payload formatted in the same way as a [Codec JSON](https://wiki.teltonika-gps.com/view/Codec_JSON), MQTT payload message.
 
 In this way, this server serves as an adapter between older devices with no support for MQTT and/or Codec JSON to the more recent transmission protocol and codec, assuring maximum compatibility of OpenRemote with the entirety of the product-line of Teltonika Telematics.
 
 # Format
 
-The server allows for Teltonika devices to connect using Codec 8 and 8E protocols. Any data that is sent to the server is sent via MQTT to any server and topic the user selects in Teltonika's [Codec JSON](https://wiki.teltonika-gps.com/view/Codec_JSON) format. Different devices use different UUIDs as the client ID. 
+The server allows for Teltonika devices to connect using multiple Codec protocols. Any data that is sent to the server is sent via MQTT to any server and topic the user selects in Teltonika's [Codec JSON](https://wiki.teltonika-gps.com/view/Codec_JSON) format. Different devices use different UUIDs as the client ID. 
 
 # How it works
 
@@ -24,9 +24,9 @@ Here is a description of what each `UdpServerManager` event is:
 
 # Features
 
-* Compatibility is based solely on npm package `complete-teltonika-parser`, the base of this package
+* Compatibility is based solely on npm package `complete-teltonika-parser`, the base of this server
 * Allows for any type of MQTT(s) connection to be established
-* Allows for UDP connection by the device to the application
+* Allows for TCP connection by the device to the application
 * Allows multiple devices to be connected by managing WS states
 * Raises events in UdpServerManager; for now, these events are fired when a device is connected, sends a message, and disconnects.
 
