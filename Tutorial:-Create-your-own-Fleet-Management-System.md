@@ -46,7 +46,7 @@ and how the integration is used, allowing for users to use OpenRemote for all of
 
 # 2. Requirements
 
-* A publically accessible Fleet Managemen OpenRemote Custom Project installation with SSL enabled.
+* A publically accessible Fleet Management OpenRemote Custom Project installation with SSL enabled.
 * Any number of Teltonika Telematics devices
 * The same amount of SIM cards capable of mobile data usage (and preferrably SMS messaging, to enable SMS communication).
 * Preferably, pre-assign each SIM card to a tracker, and each tracker to each vehicle, so that you know which vehicle
@@ -71,7 +71,7 @@ _To grab the certificate chain file, grab the file from the `or-proxy-1` contain
 
 ### 3.2.1 AVL Parameter ID Parser
 
-This implementation for Teltonika device support is able to parse any parameter from any device model.
+This implementation is able to parse any parameter from any Teltonika Telematics device model.
 
 For OpenRemote to accomplish this, we require the generation of a specific JSON file(s). To read more about it, head to
 [Teltonika AVL Parameter Parser](https://github.com/openremote/fleet-management/wiki#:~:text=Teltonika%20AVL%20Parameter%20Parser).
@@ -101,7 +101,7 @@ Download the most recent Teltonika Configurator that is recommended for your dev
       _If the MQTT button is not visible, then it means that your device does not support the MQTT transfer protocol. Ensure that your device supports it, and if it does, and/or upgrade to the most recent firmware version available for your device. Otherwise, take a look at "Teltonika Legacy Device Server" for devices that may not support this at all._
 * In the Security tab:
 
-  * If required, enter your PIN number for the sim card.
+  * If required, enter your PIN number for the SIM card.
   * Upload the `fullchain.pem` file to the Certificates section.
 * In the System tab:
 
@@ -145,9 +145,11 @@ the device.
 
 ## 4.2 Use in the Rules Engine
 
-As the list of parameters that could be used in the rules engine is very long, you will need to edit the Asset type to insert
-predefined Attributes. The only requirement to add these attributes is to use the AVL parameter ID as the name of the attribute.
-The label and everything else will auto-populate.
+Use the Rules Engine to be notified of various events for your device(s) by selecting an asset (type), an attribute, and apply any restrictions you would like. In the right hand side, select the action you would like to perform when that rule is fired.
+
+As the list of parameters that could be used in the rules engine is very long, if you want to perform an action for the entire CarAsset
+Type, you will need to edit the Asset type to insert predefined Attributes. The only requirement to add these attributes is to use the AVL 
+parameter ID as the name of the attribute. The label and everything else will auto-populate.
 
 ## 4.3 Session Widget
 
@@ -171,7 +173,7 @@ contains special attributes for identifying specific attributes of a vehicle. Us
 Types, we are able to create various groups and relationships between Asset Types. This is especially useful for
 identifying the different types of vehicles, trackers, or devices within a fleet management system.
 
-You should to implement your own Asset Types based on the CarAsset asset type to leverage the features related to
+You should implement your own Asset Types based on the CarAsset asset type to leverage the features related to
 fleet management. The Car Asset is the basic fleet management asset type used. For added functionality, you can inherit
 the Car Asset Type and extend its attributes, optional or not.
 
@@ -182,7 +184,7 @@ specifically for Teltonika Telematics devices. The purpose of this handler is th
 messages that are sent to OpenRemote by Teltonika devices. This handler is able to read the messages and create a
 CarAsset for each device with all of the parameters that were sent from the device in a human-readable format.
 The values are also read as the correct Attribute type, meaning that you can use them to perform various calculations,
-for example performing checks again other values of the same type.
+for example performing checks against other values of the same type.
 
 ## 5.3 Trip, and by extension State, Management
 
@@ -190,7 +192,7 @@ To maintain the character of agility and flexibility of the OpenRemote platform,
 [Trip](https://wiki.teltonika-gps.com/view/Template:FMB_Trip/Odometer_settings) functionality, we created a new
 Attribute Type. This Attribute Type, called Asset State Duration, simply stores two timestamps, the timestamp of
 when a state was engaged, and the timestamp of when a state was stopped. You can replace the word "state" with
-the word "trip" here. Some people also prefer. the term "session". Using that Attribute Type, we can update a
+the word "trip" here. Some people also prefer the term "session". Using that Attribute Type, we can update a
 specific attribute (For example a Trips attribute) after a trip is over. The just-saved trip's start and end
 dates are then stored within the attribute's history.
 
@@ -214,10 +216,6 @@ This functionality has been roadmapped to be user-definable. Currently, a very e
 One important use case is to receive alerts in case certain parameters of the tracker are found to be outside a range.
 Whether that is the coordinates of the device, the speed, or even the temperature of the carriage, Teltonika's flexible
 devices and OpenRemote's generic interfacing have got you covered.
-
-To be able to use custom parameters for rules, we would need to extend the attributes available by inheriting the Car
-Asset. By including specific parameters that you would need, you would then be able to use those parameters for your
-rules, that apply for either every asset of your asset type, or a specific vehicle.
 
 # 6. Use Cases
 
