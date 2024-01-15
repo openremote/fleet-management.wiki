@@ -19,7 +19,7 @@ To understand the flow of data from the device to OpenRemote, look at the follow
 ![img.png](https://i.imgur.com/8TYhmpp.png)
 
 This flowchart outlines the data flow from the device to OpenRemote. When set up, the device receives data from the specified MQTT
-topic patterns, and sends data to the specified MQTT topic patterns. The MQTT broker is configured to forward all
+topic patterns, and sends data to the specified MQTT topic handlers. The MQTT broker is configured to forward all
 pertinent messages to the Teltonika MQTT handler. The Teltonika MQTT handler parses the messages and stores the data
 to the correct Asset with the correct attributes.
 
@@ -101,7 +101,7 @@ A crucial piece of code, namely the method that converts the key-value pairs of 
 and then matching those up with the correct Attribute values, can be found in `org.openremote.model.teltonika.State`. There, 
 the method iterates over every key-value, and if it finds the corresponding parameter ID, uses that data to generate the 
 attribute, and then inserts the parsed value. Using the Teltonika Parameter data, we parse the values into correct 
-value-types for the asset, to allow users to performnumerical, geographical, or any other operations, if they so desire.
+value-types for the asset, to allow users to perform numerical, geographical, or any other operations, if they so desire.
 
 ## Parameter State Tracking (Sessions)
 
