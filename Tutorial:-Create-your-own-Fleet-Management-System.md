@@ -131,8 +131,11 @@ connects and publishes messages to the correct topics.
 With the device(s) properly configured, if you navigate to the Assets tab, you will be able to see a list of Teltonika
 devices. By clicking on them, you can see the list of parameters sent by the device, with the labels provided by Teltonika.
 
-If you navigate to the map, you can see the assets plotted on the last location that the devices sent as a pin with a car icon.
-If you click on that, you can see the list of attributes of the Asset.
+If you navigate to the map, you can see the vehicle assets plotted on the last location that the devices sent as a pin with a car icon.
+If you click on any one of them, you can see the list of attributes of the Asset. Along with the attribute card, a new set of pins and 
+lines will appear on the map, illustrating the location history of the vehicle from midnight of today to the current time. 
+
+The map will automatically update the location of the assets in real-time.
 
 ## 4.1 Bidirectional Communication
 
@@ -148,7 +151,7 @@ The label and everything else will auto-populate.
 
 ## 4.3 Session Widget
 
-This widget uses the Asset State Duration attribute to show trip data, or session data, for a specified device's Asset State 
+This insights widget uses the Asset State Duration attribute to show trip data, or session data, for a specified device's Asset State 
 Duration Attribute. It can analyze the data points between those two timestamps. Its recommended usage is around the Trip 
 attribute and analyzing a location attribute, since it is when it is the most useful for an out-of-the-box experience. 
 
