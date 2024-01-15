@@ -146,6 +146,12 @@ As the list of parameters that could be used in the rules engine is very long, y
 predefined Attributes. The only requirement to add these attributes is to use the AVL parameter ID as the name of the attribute.
 The label and everything else will auto-populate.
 
+## 4.3 Session Widget
+
+This widget uses the Asset State Duration attribute to show trip data, or session data, for a specified device's Asset State 
+Duration Attribute. It can analyze the data points between those two timestamps. Its recommended usage is around the Trip 
+attribute and analyzing a location attribute, since it is when it is the most useful for an out-of-the-box experience. 
+
 ---
 
 # 5. Behind-The-Scenes and more information for the implementation
