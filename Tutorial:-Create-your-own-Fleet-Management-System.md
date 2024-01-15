@@ -13,6 +13,7 @@
 * [4. Usage](#4-usage)
   * [4.1 Bidirectional Communication](#41-bidirectional-communication)
   * [4.2 Use in the Rules Engine](#42-use-in-the-rules-engine)
+  * [4.3 Session Widget](#43-session-widget)
 * [5. Behind-The-Scenes and more information for the implementation](#5-behind-the-scenes-and-more-information-for-the-implementation)
   * [5.1. Asset Types](#51-asset-types)
   * [5.2 Fleet Management Handlers](#52-fleet-management-handlers)
