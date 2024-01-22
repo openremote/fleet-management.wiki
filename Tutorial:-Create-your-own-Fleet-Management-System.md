@@ -59,7 +59,7 @@ and how the integration is used, allowing for users to use OpenRemote for all of
 ## 3.1. OpenRemote setup
 
 Set up OpenRemote's Fleet Management Custom Project on a publically accessible hostname. To do so, please look at the
-[[Quickstart||quickstart]] page on the sidebar.
+[[Quickstart||Quickstart]] page on the sidebar.
 
 ## 3.2. SSL and MQTTS Setup | **⚠️ Important! ⚠️**
 
