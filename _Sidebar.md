@@ -1,5 +1,6 @@
 # [[Home]]
 
+* [[Quick-Start|Quickstart]]
 * [[Tutorial|Tutorial: Create your own Fleet Management System]]
 * Developer-related pages:
   * [[Developer Guide|Developer Guide]]

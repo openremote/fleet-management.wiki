@@ -6,10 +6,11 @@
 * [2. Requirements](#2-requirements)
 * [3. Setup and Installation](#3-setup-and-installation)
   * [3.1. OpenRemote setup](#31-openremote-setup)
-  * [3.2. Device Preparation and Connectivity](#32-device-preparation-and-connectivity)
-    * [3.2.1 AVL Parameter ID Parser](#321-avl-parameter-id-parser)
-    * [3.2.2 Teltonika Device Configuration](#322-teltonika-device-configuration)
-    * [3.2.3 Teltonika Legacy Device Support](#323-teltonika-legacy-device-support)
+  * [3.2. SSL and MQTTS Setup | **⚠️ Important! ⚠️**](#32-ssl-and-mqtts-setup---important-)
+  * [3.3. Device Preparation and Connectivity](#33-device-preparation-and-connectivity)
+    * [3.3.1 AVL Parameter ID Parser](#331-avl-parameter-id-parser)
+    * [3.3.2 Teltonika Device Configuration](#332-teltonika-device-configuration)
+    * [3.3.3 Teltonika Legacy Device Support](#333-teltonika-legacy-device-support)
 * [4. Usage](#4-usage)
   * [4.1 Bidirectional Communication](#41-bidirectional-communication)
   * [4.2 Use in the Rules Engine](#42-use-in-the-rules-engine)
@@ -57,20 +58,59 @@ and how the integration is used, allowing for users to use OpenRemote for all of
 
 ## 3.1. OpenRemote setup
 
-Set up OpenRemote's Fleet Management Custom Project on a publically accessible hostname:
+Set up OpenRemote's Fleet Management Custom Project on a publically accessible hostname. To do so, please look at the
+[[Quickstart||quickstart]] page on the sidebar.
 
-* Use the custom-project OpenRemote deployment tutorial to deploy OpenRemote with SSL.
+## 3.2. SSL and MQTTS Setup | **⚠️ Important! ⚠️**
+
+For the device to be able to connect to OpenRemote, it is required to connect to a **secured MQTT** port. It's not possible,
+due to the setup of the device, to connect to OpenRemote (or any broker) using unsecured MQTT.
+
+
 * If SSL has been successfully been set up, then grab the full TLS certificate chain from the certificate.
 
-_To grab the certificate chain file, grab the file from the `or-proxy-1` container, in the directory
-`deployment/letsencrypt/live/{your domain-name}/fullchain.pem`._
+To grab the certificate chain file, grab the file from the `fleet-management-proxy-1` container, in the directory
+`/deployment/letsencrypt/live/{OR_HOSTNAME}/fullchain.pem`.
 
+For the device to be able to use the file you just downloaded, you must do the following:
+1. Open the file. There should be 3 different certificates in the file.
+2. Move the first certificate to the bottom of the file, and the last certificate to the top of the file. This means that 
+you are "reversing" the order of the file.
+3. Save the file, and use that file for the Teltonika device(s).
+
+Here's an example:
+
+The file you retrieved from the Docker container is listed here as such:
+```
+-----BEGIN CERTIFICATE-----
+CERT 1
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+CERT 2
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+CERT 3
+-----END CERTIFICATE-----
+```
+After your process, the file you received should be as such:
+```
+-----BEGIN CERTIFICATE-----
+CERT 3
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+CERT 2
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+CERT 1
+-----END CERTIFICATE-----
+```
 * *There is a proof-of-concept version with support for "native" SSL capabilities, meaning that traffic is not routed through haproxy. Please come in contact for more information.*
 * Ensure that the OpenRemote MQTT broker is accessible using TLS and ensure the Secure MQTT port is reachable.
 
-## 3.2. Device Preparation and Connectivity
 
-### 3.2.1 AVL Parameter ID Parser
+## 3.3. Device Preparation and Connectivity
+
+### 3.3.1 AVL Parameter ID Parser
 
 This implementation is able to parse any parameter from any Teltonika Telematics device model.
 
@@ -82,7 +122,7 @@ Teltonika Model Configuration Asset under the "master" realm.
 *By default*, the parameter data for our test device, the FMC003, is included in the installation. You can add your own files for your
 respective device, by using the Parser to create your own JSON files. With the JSON files, create a new `Teltonika Model Configuration Asset`, set the model number, and paste the parameter list.
 
-### 3.2.2 Teltonika Device Configuration
+### 3.3.2 Teltonika Device Configuration
 
 Download the most recent Teltonika Configurator that is recommended for your device.
 
@@ -119,7 +159,7 @@ Ensure that your device supports it and/or upgrade to the most recent firmware v
 * Save the configuration to the device and ensure that OpenRemote is receiving the data as designed.
 * Install the device to your vehicle (Boat, plane, car, farming equipment, etc.)
 
-### 3.2.3 [Teltonika Legacy Device Support](https://github.com/openremote/fleet-management/wiki#:~:text=Teltonika%20UDP%20Server)
+### 3.3.3 [Teltonika Legacy Device Support](https://github.com/openremote/fleet-management/wiki#:~:text=Teltonika%20UDP%20Server)
 
 In case your device does not support the MQTT data transfer protocol or the Codec JSON data protocol, we have made a
 [TCP server](https://github.com/openremote/fleet-management/wiki#:~:text=Teltonika%20UDP%20Server) that takes the TCP
