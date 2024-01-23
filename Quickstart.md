@@ -48,3 +48,7 @@ rm cert1.pem cert2.pem cert3.pem
 13. GPRS -> MQTT Settings -> Device ID {leave empty} 
 14. GPRS -> MQTT Settings -> Data Topic -> ``{realm Name}/{random client ID}/teltonika/%imei%/data``
 15. GPRS -> MQTT Settings -> Commands Topic -> ``{realm Name}/{random client ID}/teltonika/%imei%/commands``
+
+That's basically it. If you did everything right, you'll see the assets be created in the Assets tab on the map.
+
+For further configuration, see the Tutorial (sidebar).
