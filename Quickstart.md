@@ -26,9 +26,9 @@ wget https://github.com/openremote/fleet-management/blob/main/docker-compose.yml
 OR_HOSTNAME={hostname} docker-compose -p fleet-management up -d
 ```
 
-4. When all Docker containers are `healthy` (except for ``fleet-management-deployment-1``), pull the certificate file:
+4. When all Docker containers are `healthy` (except for ``fleet-management-deployment-1``), pull the certificate file from the `proxy` container:
 ```bash
-docker cp fleet-management-manager-1:/deployment/letsencrypt/live/{hostname}/fullchain.pem .
+sudo docker cp -L fleet-management-proxy-1:/deployment/letsencrypt/live/{your FQDN}/fullchain.pem {path to your directory}/fullchain.pem
 ```
 5. Reverse the order of the certificate chain:
 ```bash
@@ -43,12 +43,15 @@ rm cert1.pem cert2.pem cert3.pem
 8. GPRS -> Ensure correct APN settings, follow ISP's instructions
 9.  GPRS -> Server Settings -> Domain: {hostname}
 10. GPRS -> Server Settings -> Port: 8883
-11. GPRS -> Server Settings -> TLS Encryption -> TLS/DTLS
-12. GPRS -> MQTT Settings -> MQTT Client Type -> Custom 
-13. GPRS -> MQTT Settings -> Device ID {leave empty} 
-14. GPRS -> MQTT Settings -> Data Topic -> ``{realm Name}/{random client ID}/teltonika/%imei%/data``
-15. GPRS -> MQTT Settings -> Commands Topic -> ``{realm Name}/{random client ID}/teltonika/%imei%/commands``
+11. GPRS -> Server Settings -> Protocol: MQTT
+12. GPRS -> Server Settings -> TLS Encryption -> TLS/DTLS
+13. GPRS -> MQTT Settings -> MQTT Client Type -> Custom 
+14. GPRS -> MQTT Settings -> Device ID {leave empty} 
+15. GPRS -> MQTT Settings -> Data Topic -> ``{realm Name}/{random client ID}/teltonika/%imei%/data``
+16. GPRS -> MQTT Settings -> Commands Topic -> ``{realm Name}/{random client ID}/teltonika/%imei%/commands``
 
-That's basically it. If you did everything right, you'll see the assets be created in the Assets tab on the map.
+If you want any other device-specific setup, you may do so now.
+
+That's basically it. If you did everything right, you'll see the assets be created in the Assets tab on the map. You can now rename your asset, and use OpenRemote as normal.
 
 # For further configuration, see the Tutorial (sidebar).
