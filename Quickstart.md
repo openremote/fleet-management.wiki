@@ -52,6 +52,6 @@ rm cert1.pem cert2.pem cert3.pem
 
 If you want any other device-specific setup, you may do so now.
 
-That's basically it. If you did everything right, you'll see the assets be created in the Assets tab on the map. You can now rename your asset, and use OpenRemote as normal.
+That's basically it. If you did everything right, you'll see the assets be created in the Assets tab on the map. You can now rename your asset, and use OpenRemote as normal. This guide does not include setup for AssetStateDuration. 
 
 # For further configuration, see the Tutorial (sidebar).
