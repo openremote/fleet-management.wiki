@@ -26,6 +26,6 @@ You can also display all assets of your own in the Map widget, with the attribut
 
 To create a new asset type and have it work with this integration, you can use [this guide]( https://github.com/openremote/openremote/wiki/User-Guide%3A-Assets%2C-Agents-and-Attributes#asset-type-model). 
 
-**_MAKE SURE you `expand` on the `VehicleAsset` asset type. This is required for the OpenRemote fleet-management integration to work._**
+**_MAKE SURE you `expand` on the `VehicleAsset` asset type. This is required for the OpenRemote fleet-management integration to work._** You can view how the [`CarAsset`](https://github.com/openremote/fleet-management/blob/main/model/src/main/java/org/openremote/model/custom/CarAsset.java) does it, and then use it to create your own.
 
 
