@@ -19,7 +19,7 @@ cd fleet-management
 
 2. Download docker-compose.yml
 ```bash
-wget https://github.com/openremote/fleet-management/blob/main/docker-compose.yml
+wget https://raw.githubusercontent.com/openremote/fleet-management/main/docker-compose.yml
 ```
 3. Start the docker-compose project, with the correct hostname passed as environment variable ``OR_HOSTNAME``:
 ```bash
