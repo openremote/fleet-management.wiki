@@ -54,6 +54,11 @@ and how the integration is used, allowing for users to use OpenRemote for all of
 * Preferably, pre-assign each SIM card to a tracker, and each tracker to each vehicle, so that you know which vehicle
   contains which device IMEI with which phone number, for ease of installation and recording. You can eventually take note of all of these within the OpenRemote Assets.
 
+> [!IMPORTANT]  
+> The new Teltonika base firmware 03.29 adds MQTT support for many, previously unsupported, trackers. Make sure to 
+> check if your device can use the 03.29 firmware version! Using the MQTT connection to OpenRemote directly should 
+> always be preferred. 
+
 # 3. Setup and Installation
 
 ## 3.1. OpenRemote setup
