@@ -1,4 +1,6 @@
-# Supported Teltonika Telematics Devices by OpenRemote (27Jul25)
+# Supported Teltonika Telematics Devices by OpenRemote 
+
+Last updated: 27 July 2025
 
 ## Basic Trackers
 - **FMB900** – Low-cost, compact 2G tracker with Bluetooth connectivity, designed for basic vehicle tracking and security applications.
